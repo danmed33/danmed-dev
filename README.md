@@ -10,7 +10,7 @@ Portfólio de [@danmed33](https://github.com/danmed33): design, UX/UI e desenvol
 
 Um retrato fatiado em fragmentos que reagem ao mouse, como um patch de TouchDesigner rodando no navegador. A foto é cortada em retângulos (menores no rosto, maiores no fundo) que esticam e se distorcem com mola quando o cursor passa por cima.
 
-Oito desses fragmentos, sorteados a cada carregamento, são portas para projetos. Eles não têm marcação nenhuma: só no mouse over aparecem o nome e o que foi feito, e o clique abre o projeto em outra aba.
+Nove desses fragmentos, sorteados a cada carregamento, são portas para projetos. Eles não têm marcação nenhuma: só no mouse over aparecem o nome e o que foi feito, e o clique abre o projeto em outra aba.
 
 ## Como navegar
 
@@ -32,6 +32,7 @@ Oito desses fragmentos, sorteados a cada carregamento, são portas para projetos
 | Carioca Infocel | Assistência de celular, Vila Isabel | [site](https://steep-snow-732b.bohmarfu33333.workers.dev/) |
 | Sob o Sol Expo | Exposição de João Gabriel Salomão | [site](https://withered-sun-e815.bohmarfu33333.workers.dev/) |
 | Calor.IA | Calorias da refeição por foto | [caloria-br.lovable.app](https://caloria-br.lovable.app/) |
+| Art Generator | Artes de franquia em minutos | [art-generator-franquias.lovable.app](https://art-generator-franquias.lovable.app/) |
 
 ## Por dentro
 
