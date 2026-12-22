@@ -35,7 +35,7 @@ Doze desses fragmentos, sorteados a cada carregamento, são portas para projetos
 | Art Generator | Artes de franquia em minutos | [art-generator-franquias.lovable.app](https://art-generator-franquias.lovable.app/) |
 | Cruel Boosted LP | Booster de bonés em 3D | [cruelxp.lovable.app/boosted](https://cruelxp.lovable.app/boosted) |
 | Rinha Minigame | Luta de rua em pixel art | [cruelxp.lovable.app/rinha](https://cruelxp.lovable.app/rinha) |
-| Lektrek Embaixadinha Minigame | Embaixadinhas da Sadia no navegador | [lektrek.lovable.app](https://lektrek.lovable.app/) |
+| Embaixadinha Minigame | Embaixadinhas da Sadia no navegador | [lektrek.lovable.app](https://lektrek.lovable.app/) |
 
 ## Por dentro
 
