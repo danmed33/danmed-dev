@@ -64,8 +64,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
 .row.in{opacity:1}
 .ix{display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.05;color:#5c6064}
 .ix i{font-style:normal;position:relative}
-.nm{font-size:clamp(22px,min(4.4vw,5vh),56px);line-height:1.18;padding-top:.04em;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:clip}
-.meta{font-size:12px;line-height:1.35;align-self:center}
+.nm{font-size:clamp(20px,min(4vw,4.2vh),52px);line-height:1.12;padding-top:.04em;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);text-wrap:balance}
+.meta{font-size:11px;line-height:1.3;align-self:center}
 .meta .r{color:var(--acc)}
 .meta .d{color:#6c7075}
 .meta .u{color:#4d5155;display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
@@ -122,6 +122,9 @@ const PROJECTS=[
   {name:'Sob o Sol Expo', roles:'design / motion / dev',         desc:'Exposição de João Gabriel Salomão',  url:'https://withered-sun-e815.bohmarfu33333.workers.dev/',      thumb:'thumbs/sob-o-sol.jpg'},
   {name:'Calor.IA',       roles:'produto / ux / dev / ia',       desc:'Calorias da refeição por foto',      url:'https://caloria-br.lovable.app/',                           thumb:'thumbs/caloria.jpg'},
   {name:'Art Generator',  roles:'produto / design / ux / dev',   desc:'Artes de franquia em minutos', url:'https://art-generator-franquias.lovable.app/', thumb:'thumbs/art-generator.jpg'},
+  {name:'Cruel Boosted LP', roles:'design / 3d / motion / dev', desc:'Booster de bonés em 3D', url:'https://cruelxp.lovable.app/boosted', thumb:'thumbs/cruel-boosted.jpg'},
+  {name:'Rinha Minigame', roles:'game design / pixel art / dev', desc:'Luta de rua em pixel art', url:'https://cruelxp.lovable.app/rinha', thumb:'thumbs/rinha.jpg'},
+  {name:'Lektrek Embaixadinha Minigame', roles:'game design / dev', desc:'Embaixadinhas da Sadia no navegador', url:'https://lektrek.lovable.app/', thumb:'thumbs/lektrek.jpg'},
 ];
 
 const stage=document.getElementById('stage'),cv=document.getElementById('c'),ctx=cv.getContext('2d');
