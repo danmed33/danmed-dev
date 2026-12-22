@@ -10,15 +10,14 @@ Portfólio de [@danmed33](https://github.com/danmed33): design, UX/UI e desenvol
 
 Um retrato fatiado em fragmentos que reagem ao mouse, como um patch de TouchDesigner rodando no navegador. A foto é cortada em retângulos (menores no rosto, maiores no fundo) que esticam e se distorcem com mola quando o cursor passa por cima.
 
-Treze desses fragmentos, sorteados a cada carregamento, são portas para projetos. Eles não têm marcação nenhuma: só no mouse over aparecem o nome e o que foi feito, e o clique abre o projeto em outra aba.
+A foto é só a experiência: os fragmentos não levam a lugar nenhum. Os projetos ficam no retângulo PROJETOS, no canto superior direito, que acompanha a distorção como os outros e abre a lista completa.
 
 ## Como navegar
 
 - **Mouse por cima:** os fragmentos distorcem; um deles por vez mostra seus dados (índice, posição e escala).
-- **Mouse sobre um projeto:** aparece o nome e o papel no projeto; clique para abrir.
-- **Clique em qualquer outro lugar:** gera um novo corte e sorteia outros fragmentos para os projetos.
-- **PROJETOS (canto superior direito):** abre uma janela estilo terminal DOS com a lista completa. Setas navegam, Enter abre, Esc fecha.
-- **Celular:** 33 fragmentos em vez de 66; o primeiro toque num projeto mostra o nome, o segundo abre.
+- **Clique na foto:** gera um novo corte.
+- **PROJETOS (canto superior direito):** abre uma janela estilo terminal DOS com todos os projetos. Clique (ou Enter) abre o projeto em outra aba; setas navegam, Esc fecha.
+- **Celular:** 33 fragmentos em vez de 66; o toque distorce a foto.
 
 ## Projetos
 
@@ -44,7 +43,7 @@ Uma página só, sem framework: HTML, CSS e JavaScript puros num único `index.h
 
 - O corte é uma árvore de divisões (treemap) gerada a partir de uma seed aleatória.
 - Cada divisão tem física de mola própria, com polaridade e fase diferentes, o que faz os fragmentos se moverem de forma desencontrada.
-- Os links (projetos e PROJETOS) são elementos `<a>` e `<button>` reais posicionados sobre o canvas, então funcionam com teclado e leitores de tela.
+- O PROJETOS é um `<button>` real posicionado sobre o canvas, e cada projeto da janela é um `<a>`, então tudo funciona com teclado e leitores de tela.
 - Fonte da janela de projetos: [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono).
 
 ```
@@ -58,12 +57,10 @@ vite.config.ts    Vite servindo o HTML estático
 A lista de projetos fica no começo do script, em `PROJECTS`. Cada item tem:
 
 ```js
-{ name:'Headhuntr', roles:'produto / ux / dev / ia', desc:'Vagas diárias com quem abordar', url:'https://...', thumb:'thumbs/headhuntr.jpg' }
+{ name:'Headhuntr', roles:'produto / ux / dev / ia', desc:'Vagas diárias com quem abordar', url:'https://...' }
 ```
 
-- `roles` aparece no mouse over e na janela PROJETOS.
-- `desc` aparece na janela PROJETOS.
-- `thumb` é opcional: um print do projeto em `public/thumbs/` substitui o pedaço da foto naquele fragmento.
+- `roles` e `desc` aparecem na janela PROJETOS, ao lado do nome.
 
 O projeto está ligado ao [Lovable](https://lovable.dev/projects/3a298256-4468-401e-bf7c-bcda1521b157): o que for enviado para `main` aqui sincroniza lá. Depois de mudar algo, publique de novo no Lovable (Publish → Update).
 

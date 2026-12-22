@@ -37,9 +37,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
 #gh:focus-visible{outline:2px solid #f3e4d0;outline-offset:-2px}
 #loading{position:absolute;inset:0;display:grid;place-items:center;font:12px ui-monospace,Menlo,monospace;color:#fff4e6}
 
-/* link invisível que acompanha o projeto sob o mouse */
-#pl{position:absolute;display:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#pl:focus-visible{outline:2px solid #fff4e6;outline-offset:-2px}
 
 /* toque: não existe hover, então o link do GitHub fica sempre visível */
 
@@ -89,7 +86,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
 <body>
 <div id="stage">
   <canvas id="c"></canvas>
-  <a id="pl" href="#" target="_blank" rel="noopener"></a>
   <button id="gh" type="button" aria-haspopup="dialog" aria-controls="term">PROJETOS</button>
   <div id="loading">carregando…</div>
   <div class="hud" id="bl"></div>
@@ -110,22 +106,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:cro
 {
 // ---------- PROJETOS ----------
 // roles: o que você fez em cada um (aparece na janela PROJETOS)
-// thumb: coloque um print de cada site na pasta thumbs/ com estes nomes.
-// se o arquivo não existir, o retângulo mostra o pedaço da foto escurecido.
 const PROJECTS=[
-  {name:'Headhuntr',      roles:'produto / ux / dev / ia',       desc:'Vagas diárias com quem abordar',     url:'https://headhuntr-v1.lovable.app/',                         thumb:'thumbs/headhuntr.jpg'},
-  {name:'Riscô',          roles:'conceito / design / ia',        desc:'Desenho infantil vira cartaz',       url:'https://riscoaventura.lovable.app/',                        thumb:'thumbs/risco.jpg'},
-  {name:'Sertãozin',      roles:'branding / design / 3d / dev',  desc:'Café com grãos em 3D',               url:'https://sertaozincafes.netlify.app/',                       thumb:'thumbs/sertaozin.jpg'},
-  {name:'Solto DSG',      roles:'branding / design / dev',       desc:'Estúdio de design e marca',          url:'https://soltodsg.netlify.app/',                             thumb:'thumbs/solto.jpg'},
-  {name:'Ponte Edu',      roles:'design / ux / dev',             desc:'Oficinas de arte urbana',            url:'https://ponteedu.netlify.app/',                             thumb:'thumbs/ponte-edu.jpg'},
-  {name:'Art Generator',  roles:'produto / design / ux / dev',   desc:'Artes de franquia em minutos', url:'https://art-generator-franquias.lovable.app/', thumb:'thumbs/art-generator.jpg'},
-  {name:'Cruel Boosted LP', roles:'design / 3d / motion / dev', desc:'Booster de bonés em 3D', url:'https://cruelxp.lovable.app/boosted', thumb:'thumbs/cruel-boosted.jpg'},
-  {name:'Rinha Minigame', roles:'game design / pixel art / dev', desc:'Luta de rua em pixel art', url:'https://cruelxp.lovable.app/rinha', thumb:'thumbs/rinha.jpg'},
-  {name:'Embaixadinha Minigame', roles:'game design / dev', desc:'Embaixadinhas da Sadia no navegador', url:'https://lektrek.lovable.app/', thumb:'thumbs/lektrek.jpg'},
-  {name:'Manual Expo', roles:'design / dev', desc:'Telas de 18 artistas urbanos', url:'https://manual-expo.lovable.app/', thumb:'thumbs/manual-expo.jpg'},
-  {name:'Carioca Infocel',roles:'design / 3d / dev',             desc:'Assistência de celular, Vila Isabel',url:'https://steep-snow-732b.bohmarfu33333.workers.dev/',        thumb:'thumbs/carioca-infocel.jpg'},
-  {name:'Calor.IA',       roles:'produto / ux / dev / ia',       desc:'Calorias da refeição por foto',      url:'https://caloria-br.lovable.app/',                           thumb:'thumbs/caloria.jpg'},
-  {name:'Sob o Sol Expo', roles:'design / motion / dev',         desc:'Exposição de João Gabriel Salomão',  url:'https://withered-sun-e815.bohmarfu33333.workers.dev/',      thumb:'thumbs/sob-o-sol.jpg'},
+  {name:'Headhuntr',      roles:'produto / ux / dev / ia',       desc:'Vagas diárias com quem abordar',     url:'https://headhuntr-v1.lovable.app/'},
+  {name:'Riscô',          roles:'conceito / design / ia',        desc:'Desenho infantil vira cartaz',       url:'https://riscoaventura.lovable.app/'},
+  {name:'Sertãozin',      roles:'branding / design / 3d / dev',  desc:'Café com grãos em 3D',               url:'https://sertaozincafes.netlify.app/'},
+  {name:'Solto DSG',      roles:'branding / design / dev',       desc:'Estúdio de design e marca',          url:'https://soltodsg.netlify.app/'},
+  {name:'Ponte Edu',      roles:'design / ux / dev',             desc:'Oficinas de arte urbana',            url:'https://ponteedu.netlify.app/'},
+  {name:'Art Generator',  roles:'produto / design / ux / dev',   desc:'Artes de franquia em minutos', url:'https://art-generator-franquias.lovable.app/'},
+  {name:'Cruel Boosted LP', roles:'design / 3d / motion / dev', desc:'Booster de bonés em 3D', url:'https://cruelxp.lovable.app/boosted'},
+  {name:'Rinha Minigame', roles:'game design / pixel art / dev', desc:'Luta de rua em pixel art', url:'https://cruelxp.lovable.app/rinha'},
+  {name:'Embaixadinha Minigame', roles:'game design / dev', desc:'Embaixadinhas da Sadia no navegador', url:'https://lektrek.lovable.app/'},
+  {name:'Manual Expo', roles:'design / dev', desc:'Telas de 18 artistas urbanos', url:'https://manual-expo.lovable.app/'},
+  {name:'Carioca Infocel',roles:'design / 3d / dev',             desc:'Assistência de celular, Vila Isabel',url:'https://steep-snow-732b.bohmarfu33333.workers.dev/'},
+  {name:'Calor.IA',       roles:'produto / ux / dev / ia',       desc:'Calorias da refeição por foto',      url:'https://caloria-br.lovable.app/'},
+  {name:'Sob o Sol Expo', roles:'design / motion / dev',         desc:'Exposição de João Gabriel Salomão',  url:'https://withered-sun-e815.bohmarfu33333.workers.dev/'},
 ];
 
 const stage=document.getElementById('stage'),cv=document.getElementById('c'),ctx=cv.getContext('2d');
@@ -137,20 +131,12 @@ let seed=(Math.random()*1e9)|0;
 function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 
-// thumbs dos projetos
-PROJECTS.forEach(p=>{p.img=new Image();p.img.onload=()=>{p.ok=true};p.img.src=p.thumb});
-
-const pl=document.getElementById('pl');
-
 // distância "da pessoa": elipse centrada no rosto
 function personDist(cx,cy){return Math.hypot((cx-.5)/.27,(cy-.52)/.62)}
 
 // celular: 33 retângulos · desktop: 66 (decide pelo aparelho, não pela janela)
 const isMobile=()=>(navigator.userAgentData&&navigator.userAgentData.mobile)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(hover:none) and (pointer:coarse)').matches;
 let TARGET=isMobile()?33:66;
-// tamanho mínimo (px) de um retângulo de projeto, pra caber nome + descrição
-// só para sortear: projetos saem entre os retângulos que nascem com pelo menos este tamanho
-const projMinPx=()=>isMobile()?{w:80,h:50}:{w:120,h:70};
 
 function makeLeaf(n){return Object.assign(n,{leaf:true})}
 function splitLeaf(n){
@@ -168,7 +154,7 @@ function splitLeaf(n){
 // peso: no rosto as peças ficam ~2x menores que no fundo
 const weight=n=>{const d=personDist(n.x+n.w/2,n.y+n.h/2);return n.w*n.h*(d<1?2.2:d<1.4?1.4:.8)};
 
-let ghLeaf=null,projLeaves=[],stageAR=16/9;
+let ghLeaf=null,stageAR=16/9;
 function rebuild(){
   {const r=stage.getBoundingClientRect();stageAR=r.width&&r.height?r.width/r.height:16/9}
   root=makeLeaf({x:0,y:0,w:1,h:1,depth:0});
@@ -179,36 +165,11 @@ function rebuild(){
     const n=pool.splice(bi,1)[0];pool.push(...splitLeaf(n));
   }
   nodes=[];leaves=[];
-  (function walk(n){if(n.leaf){n.id=leaves.length;n.proj=-1;leaves.push(n)}else{nodes.push(n);walk(n.a);walk(n.b)}})(root);
+  (function walk(n){if(n.leaf){n.id=leaves.length;leaves.push(n)}else{nodes.push(n);walk(n.a);walk(n.b)}})(root);
   // canto superior direito = PROJETOS
   ghLeaf=leaves.find(L=>L.x+L.w>=.9999&&L.y<=.0001);
-  pickProjects();
   computeNeeds();
-  active=-1;sticky=-1;
-  hudBL.textContent=`${leaves.length} fragmentos · ${PROJECTS.length} projetos · seed ${seed>>>0}`;
-}
-
-// sorteia 8 retângulos (entre os que têm tamanho pra virar link)
-function pickProjects(){
-  const r=stage.getBoundingClientRect(),m=projMinPx();
-  const mw=m.w/(r.width||1),mh=m.h/(r.height||1);
-  let cand=leaves.filter(L=>L!==ghLeaf&&L.w>=mw*1.1&&L.h>=mh*1.1);
-  for(let i=cand.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[cand[i],cand[j]]=[cand[j],cand[i]]}
-  if(cand.length<PROJECTS.length){
-    const rest=leaves.filter(L=>L!==ghLeaf&&!cand.includes(L)).sort((a,b)=>b.w*b.h-a.w*a.h);
-    cand=cand.concat(rest);
-  }
-  // espalha: evita projetos colados uns nos outros quando dá
-  const cx=L=>(L.x+L.w/2)*stageAR,cy=L=>L.y+L.h/2;
-  const picked=[],skipped=[];
-  for(const L of cand){
-    if(picked.length>=PROJECTS.length)break;
-    const far=picked.every(P=>Math.hypot(cx(P)-cx(L),cy(P)-cy(L))>.42);
-    (far?picked:skipped).push(L);
-  }
-  while(picked.length<PROJECTS.length&&skipped.length)picked.push(skipped.shift());
-  projLeaves=picked;
-  projLeaves.forEach((L,i)=>{L.proj=i});
+  hudBL.textContent=`${leaves.length} fragmentos · seed ${seed>>>0}`;
 }
 
 // tamanho mínimo do retângulo do GitHub, propagado pela árvore
@@ -277,14 +238,6 @@ function leafAt(x,y){let n=root;while(n&&!n.leaf)n=inside(n.a,x,y)?n.a:n.b;retur
 function drawLeaf(L){
   const dx=L.dx*W,dy=L.dy*H,dw=L.dw*W,dh=L.dh*H;
   if(dw<.6||dh<.6)return;
-  const p=L.proj>=0?PROJECTS[L.proj]:null;
-  if(p&&p.ok){
-    // print do projeto, preenchendo o retângulo (ancorado no topo da página)
-    const iw=p.img.naturalWidth,ih=p.img.naturalHeight,s=Math.max(dw/iw,dh/ih);
-    const sw=dw/s,sh=dh/s;
-    ctx.drawImage(p.img,(iw-sw)/2,0,sw,sh,dx,dy,dw,dh);
-    return;
-  }
   ctx.drawImage(img,crop.x+L.x*crop.w,crop.y+L.y*crop.h,L.w*crop.w,L.h*crop.h,dx,dy,dw,dh);
 }
 
@@ -292,14 +245,13 @@ function drawLeaf(L){
 let idleLeaf=null,idleUntil=0;
 function drawLabels(t){
   const fs=Math.max(8,Math.round(8.5*dpr));
-  const fits=L=>L!==ghLeaf&&L.proj<0&&L.dw*W>=fs*14&&L.dh*H>=fs*6;
+  const fits=L=>L!==ghLeaf&&L.dw*W>=fs*14&&L.dh*H>=fs*6;
   let L=null;
   if(mouse.on){
-    const h=leafAt(mouse.x,mouse.y);if(active>=0||(h&&h===ghLeaf))return;
+    const h=leafAt(mouse.x,mouse.y);if(h&&h===ghLeaf)return;
     L=h;
     if(!L||!fits(L)){let bd=1e9;for(const c of leaves){if(!fits(c))continue;const ex=Math.max(c.dx-mouse.x,0,mouse.x-c.dx-c.dw),ey=Math.max(c.dy-mouse.y,0,mouse.y-c.dy-c.dh),dd=ex*ex+ey*ey*.32;if(dd<bd){bd=dd;L=c}}}
   }else{
-    if(active>=0)return;
     if(!idleLeaf||t>idleUntil||!fits(idleLeaf)){const c=leaves.filter(fits);idleLeaf=c.length?c[(rnd()*c.length)|0]:null;idleUntil=t+2500}
     L=idleLeaf;
   }
@@ -315,41 +267,8 @@ function drawLabels(t){
 
 const pos=(el,L)=>{el.style.left=(L.dx*100)+'%';el.style.top=(L.dy*100)+'%';el.style.width=(L.dw*100)+'%';el.style.height=(L.dh*100)+'%'};
 
-// projeto ativo: o que está sob o mouse (ou o último tocado, no celular).
-// segura ~200ms quando o retângulo escapa do mouse, pra não piscar.
-let active=-1,sticky=-1,lastSeen=0;
-function updateActive(t){
-  let h=-1;
-  if(mouse.on){const L=leafAt(mouse.x,mouse.y);if(L&&L.proj>=0)h=L.proj}
-  if(h>=0){active=h;lastSeen=t}
-  else if(sticky>=0)active=sticky;
-  else if(active>=0&&(!mouse.on||t-lastSeen>200))active=-1;
-}
 function placeLinks(){
   if(ghLeaf)pos(gh,ghLeaf);
-  const L=active>=0?projLeaves[active]:null;
-  if(!L){pl.style.display='none';return}
-  const p=PROJECTS[active];
-  if(pl.dataset.i!==String(active)){pl.dataset.i=active;pl.href=p.url;pl.setAttribute('aria-label',`${p.name}: ${p.desc}`)}
-  pl.style.display='block';pos(pl,L);
-}
-
-// mouse over: o próprio fragmento ganha a cor em alpha e o texto, e se mexe junto com ele
-const PLEX='"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
-if(document.fonts&&document.fonts.load){document.fonts.load(`400 14px ${PLEX}`);document.fonts.load(`400 10px ${PLEX}`)}
-function drawHover(){
-  if(active<0)return;
-  const L=projLeaves[active],p=PROJECTS[active];if(!L)return;
-  const dx=Math.round(L.dx*W),dy=Math.round(L.dy*H),dw=Math.round(L.dw*W),dh=Math.round(L.dh*H);
-  if(dw<2||dh<2)return;
-  const f1=Math.round(14*dpr),f2=Math.round(10*dpr),pad=Math.round(10*dpr),gap=Math.round(5*dpr);
-  ctx.save();
-  ctx.beginPath();ctx.rect(dx,dy,dw,dh);ctx.clip();
-  ctx.fillStyle='rgba(34,26,20,.62)';ctx.fillRect(dx,dy,dw,dh);
-  ctx.textBaseline='top';
-  ctx.fillStyle='#f3e4d0';ctx.font=`400 ${f1}px ${PLEX}`;ctx.fillText(p.name.toUpperCase(),dx+pad,dy+pad);
-  ctx.fillStyle='#e2c3a0';ctx.font=`400 ${f2}px ${PLEX}`;ctx.fillText('// '+p.roles,dx+pad,dy+pad+Math.round(f1*1.15)+gap);
-  ctx.restore();
 }
 
 function frame(t){
@@ -364,9 +283,7 @@ function frame(t){
   ctx.beginPath();
   for(const L of leaves){const x=Math.round(L.dx*W)+.5,y=Math.round(L.dy*H)+.5;ctx.rect(x,y,Math.round(L.dw*W),Math.round(L.dh*H))}
   ctx.stroke();
-  updateActive(t);
   placeLinks();
-  drawHover();
   drawLabels(t);
   hudBR.textContent=mouse.on?`x ${mouse.x.toFixed(4)}  y ${mouse.y.toFixed(4)}\nenergia ${mouse.energy.toFixed(3)}`:'';
 }
@@ -379,10 +296,8 @@ stage.addEventListener('pointerleave',()=>{mouse.on=false});
 stage.addEventListener('pointerdown',e=>{
   lastPT=e.pointerType||'mouse';
   if(e.target.closest('a,button'))return;
-  if(lastPT==='mouse'){seed=(Math.random()*1e9)|0;rebuild();return}   // clique fora dos projetos = novo corte
-  // toque: 1º toque num projeto mostra nome e descrição; o 2º (no link) abre
-  setMouse(e);mouse.on=true;
-  const L=leafAt(mouse.x,mouse.y);sticky=L&&L.proj>=0?L.proj:-1;active=sticky;
+  if(lastPT==='mouse'){seed=(Math.random()*1e9)|0;rebuild();return}   // clique na foto = novo corte
+  setMouse(e);mouse.on=true;   // toque: distorce onde tocou
 });
 
 // ---------- janela PROJETOS (terminal) ----------
