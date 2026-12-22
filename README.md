@@ -10,7 +10,7 @@ Portfólio de [@danmed33](https://github.com/danmed33): design, UX/UI e desenvol
 
 Um retrato fatiado em fragmentos que reagem ao mouse, como um patch de TouchDesigner rodando no navegador. A foto é cortada em retângulos (menores no rosto, maiores no fundo) que esticam e se distorcem com mola quando o cursor passa por cima.
 
-Doze desses fragmentos, sorteados a cada carregamento, são portas para projetos. Eles não têm marcação nenhuma: só no mouse over aparecem o nome e o que foi feito, e o clique abre o projeto em outra aba.
+Treze desses fragmentos, sorteados a cada carregamento, são portas para projetos. Eles não têm marcação nenhuma: só no mouse over aparecem o nome e o que foi feito, e o clique abre o projeto em outra aba.
 
 ## Como navegar
 
@@ -29,13 +29,14 @@ Doze desses fragmentos, sorteados a cada carregamento, são portas para projetos
 | Sertãozin | Café com grãos em 3D | [sertaozincafes.netlify.app](https://sertaozincafes.netlify.app/) |
 | Solto DSG | Estúdio de design e marca | [soltodsg.netlify.app](https://soltodsg.netlify.app/) |
 | Ponte Edu | Oficinas de arte urbana | [ponteedu.netlify.app](https://ponteedu.netlify.app/) |
-| Carioca Infocel | Assistência de celular, Vila Isabel | [site](https://steep-snow-732b.bohmarfu33333.workers.dev/) |
-| Sob o Sol Expo | Exposição de João Gabriel Salomão | [site](https://withered-sun-e815.bohmarfu33333.workers.dev/) |
-| Calor.IA | Calorias da refeição por foto | [caloria-br.lovable.app](https://caloria-br.lovable.app/) |
 | Art Generator | Artes de franquia em minutos | [art-generator-franquias.lovable.app](https://art-generator-franquias.lovable.app/) |
 | Cruel Boosted LP | Booster de bonés em 3D | [cruelxp.lovable.app/boosted](https://cruelxp.lovable.app/boosted) |
 | Rinha Minigame | Luta de rua em pixel art | [cruelxp.lovable.app/rinha](https://cruelxp.lovable.app/rinha) |
 | Embaixadinha Minigame | Embaixadinhas da Sadia no navegador | [lektrek.lovable.app](https://lektrek.lovable.app/) |
+| Manual Expo | Telas de 18 artistas urbanos | [manual-expo.lovable.app](https://manual-expo.lovable.app/) |
+| Carioca Infocel | Assistência de celular, Vila Isabel | [site](https://steep-snow-732b.bohmarfu33333.workers.dev/) |
+| Calor.IA | Calorias da refeição por foto | [caloria-br.lovable.app](https://caloria-br.lovable.app/) |
+| Sob o Sol Expo | Exposição de João Gabriel Salomão | [site](https://withered-sun-e815.bohmarfu33333.workers.dev/) |
 
 ## Por dentro
 
